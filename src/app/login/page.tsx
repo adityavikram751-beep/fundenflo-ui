@@ -25,7 +25,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
           </div>
 
           <LoginSide className="hidden min-h-[620px] lg:flex" />
-          <div className="flex items-center p-4 sm:p-10 lg:p-12">
+          <div className="flex min-w-0 items-center p-4 sm:p-10 lg:p-12">
             <Suspense fallback={<div className="h-96 w-full animate-pulse rounded-xl bg-subtle" />}>
               <NextFromParams searchParams={searchParams} />
             </Suspense>

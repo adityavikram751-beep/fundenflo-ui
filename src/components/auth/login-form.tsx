@@ -142,7 +142,7 @@ export function LoginForm({
           {!lockRole && (
             <div className="mt-5">
               <div className="mb-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">Login As</div>
-              <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Login role">
+              <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2" role="radiogroup" aria-label="Login role">
                 {ROLES.map((r) => {
                   const active = role === r.id
                   return (
@@ -231,7 +231,7 @@ export function LoginForm({
             <InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS} value={otp} ref={otpRef} onChange={(v) => { if (busy) return; setOtp(v); setErr(null); if (v.length === 6 && tries < MAX_TRIES) verify(v) }} autoFocus disabled={tries >= MAX_TRIES} aria-label="One-time password">
               <InputOTPGroup className="gap-1.5 sm:gap-2">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <InputOTPSlot key={i} index={i} aria-invalid={!!err} className="ff-num size-10 rounded-xl border-[1.5px] font-heading text-lg font-bold text-navy first:rounded-xl last:rounded-xl data-[active=true]:border-trust-blue data-[active=true]:ring-trust-blue/20 sm:size-12 sm:text-xl" />
+                  <InputOTPSlot key={i} index={i} aria-invalid={!!err} className="ff-num size-9 rounded-xl border-[1.5px] font-heading text-base font-bold text-navy first:rounded-xl last:rounded-xl data-[active=true]:border-trust-blue data-[active=true]:ring-trust-blue/20 min-[360px]:size-10 min-[360px]:text-lg sm:size-12 sm:text-xl" />
                 ))}
               </InputOTPGroup>
             </InputOTP>
@@ -275,7 +275,7 @@ export function LoginForm({
                 </div>
                 <div>
                   <span className="mb-1.5 block text-sm font-semibold text-navy">Firm Type</span>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-3">
                     {PARTNER_KINDS.map((k) => (
                       <button
                         key={k.id}
