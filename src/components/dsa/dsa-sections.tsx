@@ -42,13 +42,13 @@ export function ClientsTab({
         </Button>
       </div>
 
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {["all", ...STAGES].map((s) => (
           <button
             key={s}
             onClick={() => setFilter(s)}
             className={cn(
-              "shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+              "rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:py-1.5 sm:text-xs",
               filter === s ? "border-trust-blue bg-trust-blue text-white" : "border-slate-200 bg-white text-navy hover:bg-subtle",
             )}
           >

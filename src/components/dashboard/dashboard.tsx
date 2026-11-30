@@ -25,11 +25,11 @@ const DEMO_PROFILE: Profile = {
 }
 
 const SIDE = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "application", label: "Application", icon: FileText },
-  { id: "plan", label: "Improvement Plan", icon: ListChecks },
-  { id: "documents", label: "Documents", icon: FileCheck },
-  { id: "offers", label: "Offers", icon: IndianRupee },
+  { id: "overview", label: "Overview", short: "Overview", icon: LayoutDashboard },
+  { id: "application", label: "Application", short: "Tracker", icon: FileText },
+  { id: "plan", label: "Improvement Plan", short: "Plan", icon: ListChecks },
+  { id: "documents", label: "Documents", short: "Docs", icon: FileCheck },
+  { id: "offers", label: "Offers", short: "Offers", icon: IndianRupee },
 ]
 
 export function Dashboard() {
@@ -107,10 +107,11 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
 
       {/* ---------- main ---------- */}
       <div className="grid min-w-0 gap-5 sm:gap-6">
-        <nav aria-label="Dashboard sections" className="sticky top-16 z-20 -mx-4 flex gap-2 overflow-x-auto border-b border-slate-200/70 bg-background/95 px-4 py-2.5 backdrop-blur sm:top-[72px] sm:-mx-6 sm:px-6 lg:hidden">
+        <nav aria-label="Dashboard sections" className="sticky top-16 z-20 -mx-4 grid grid-cols-5 gap-1 border-b border-slate-200/80 bg-white/95 px-2 py-1.5 shadow-2xs backdrop-blur-md sm:top-[72px] sm:-mx-6 sm:px-4 lg:hidden">
           {SIDE.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy shadow-2xs hover:bg-subtle">
-              <s.icon className="size-3.5 text-trust-blue" /> {s.label}
+            <a key={s.id} href={`#${s.id}`} className="flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold text-navy transition-colors hover:bg-[#f3f8ff] hover:text-trust-blue">
+              <s.icon className="size-4 shrink-0 text-trust-blue" />
+              <span className="max-w-full truncate px-0.5">{s.short}</span>
             </a>
           ))}
         </nav>
