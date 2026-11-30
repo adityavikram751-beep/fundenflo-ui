@@ -159,12 +159,12 @@ export function SiteHeader() {
                           <div className="ff-num text-xs text-muted-foreground">{maskPhone(user.phone)} · {isDsa ? "DSA / Agent" : "Borrower"}</div>
                         </div>
                       </div>
-                      <Button asChild className="rounded-xl">
+                      <Button asChild className="h-11 w-full rounded-xl bg-trust-blue font-semibold text-white hover:bg-navy-pressed">
                         <Link href={isDsa ? "/dsa" : "/dashboard"} onClick={() => setOpen(false)}>
                           {isDsa ? <BriefcaseBusiness /> : <LayoutDashboard />} {isDsa ? "DSA Agent Portal" : "My Dashboard"}
                         </Link>
                       </Button>
-                      <Button variant="ghost" className="rounded-xl text-destructive" onClick={() => { logout(); setOpen(false) }}><LogOut /> Logout</Button>
+                      <Button variant="ghost" className="h-10 w-full rounded-xl border border-destructive/20 text-destructive hover:bg-destructive/5" onClick={() => { logout(); setOpen(false) }}><LogOut /> Logout</Button>
                     </div>
                   ) : (
                     <div className="grid gap-2">
