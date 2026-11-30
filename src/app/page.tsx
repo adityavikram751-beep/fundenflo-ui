@@ -20,8 +20,8 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -bottom-32 -left-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgb(253_185_1/0.14),transparent_65%)]" />
         <div className="ff-container relative grid items-center gap-8 py-9 sm:gap-10 sm:py-12 lg:grid-cols-[1.08fr_0.92fr] lg:py-16">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-trust-blue/20 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wider text-trust-blue uppercase shadow-xs">
-              <Sparkles className="size-3.5 text-gold-deep" /> AI-Powered Loan Advisory · Business & Individual
+            <span className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-trust-blue/20 bg-white px-2.5 py-1.5 text-[9.5px] leading-snug font-bold tracking-tight text-trust-blue uppercase shadow-xs min-[360px]:rounded-full min-[360px]:px-3 min-[380px]:text-[10.5px] sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-wider">
+              <Sparkles className="size-3 shrink-0 text-gold-deep sm:size-3.5" /> AI-Powered Loan Advisory · Business & Individual
             </span>
             <h1 className="mt-4 text-3xl leading-[1.12] font-bold sm:mt-5 sm:text-4xl md:text-5xl lg:text-[3.35rem]">
               A Clearer Path To{" "}

@@ -10,7 +10,7 @@ export function AssessShowcase() {
       <div className="pointer-events-none absolute -right-32 -bottom-48 size-[520px] rounded-full bg-trust-blue/20 blur-3xl" />
       <div className="ff-container relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-extrabold tracking-wider text-navy uppercase"><Sparkles className="size-3.5" /> New · Smart Credit Assessment</span>
+          <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-[10.5px] font-extrabold tracking-wide text-navy uppercase sm:gap-2 sm:text-xs sm:tracking-wider"><Sparkles className="size-3.5 shrink-0" /> New · Smart Credit Assessment</span>
           <h2 className="mt-5 text-3xl font-bold text-white md:text-5xl">Don&apos;t Fill Forms. <span className="text-gold">Just Tell Us.</span></h2>
           <p className="mt-4 max-w-xl text-lg text-[#c9d4e3]">Speak on your phone or type it the way you&apos;d explain it to your CA — loan amount, business age, turnover. Our AI builds your credit assessment, then verifies it against your balance sheets and bank statements.</p>
           <ol className="mt-8 grid gap-3">

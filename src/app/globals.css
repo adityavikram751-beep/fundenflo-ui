@@ -135,7 +135,7 @@
 @layer components {
   .ff-container { @apply mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8; }
   .ff-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-info-soft/70 px-3 py-1 text-xs font-semibold tracking-wider text-navy-pressed uppercase;
+    @apply inline-flex max-w-full items-center gap-2 rounded-full bg-info-soft/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-navy-pressed uppercase sm:text-xs sm:tracking-wider;
   }
   .ff-num { font-variant-numeric: tabular-nums; }
   .ff-hero-bg {
