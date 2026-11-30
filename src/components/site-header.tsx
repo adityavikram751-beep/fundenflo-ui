@@ -1,14 +1,14 @@
 "use client"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { ArrowRight, BriefcaseBusiness, Calculator, ChevronDown, FileText, Gauge, House, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, Menu, Mic, ShieldCheck, Sparkles, UserRound, Wallet } from "lucide-react"
+import { ArrowRight, BriefcaseBusiness, Calculator, ChevronDown, FileText, Gauge, House, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, Menu, Mic, ShieldCheck, Sparkles, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { toast } from "@/components/toaster"
 import { ProtectedLink } from "@/components/auth/require-login"
-import { maskPhone, signOut, switchRole, useAuth } from "@/lib/auth"
+import { maskPhone, signOut, useAuth } from "@/lib/auth"
 import type { User } from "@/lib/store"
 import { PRODUCTS, initials } from "@/lib/data"
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
@@ -27,7 +27,6 @@ const linkCls = "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded
 
 export function SiteHeader() {
   const path = usePathname()
-  const router = useRouter()
   const [open, setOpen] = useState(false)
   const { user, ready } = useAuth()
   const isDsa = user?.role === "dsa"
@@ -88,16 +87,7 @@ export function SiteHeader() {
           </NavigationMenu>
           <div className="hidden items-center gap-2 xl:flex">
             {ready && (user ? (
-              <UserMenu
-                user={user}
-                onSwitch={() => {
-                  const nextRole = isDsa ? "borrower" : "dsa"
-                  switchRole(nextRole)
-                  toast(`Switched to ${nextRole === "dsa" ? "DSA / Loan Agent" : "Loan Borrower"}`)
-                  router.push(nextRole === "dsa" ? "/dsa" : "/dashboard")
-                }}
-                onLogout={logout}
-              />
+              <UserMenu user={user} onLogout={logout} />
             ) : (
               <Button asChild variant="outline" className="h-10 rounded-xl border-input px-4 font-semibold text-navy">
                 <Link href={loginHref}><LogIn /> Login</Link>
@@ -174,18 +164,6 @@ export function SiteHeader() {
                           {isDsa ? <BriefcaseBusiness /> : <LayoutDashboard />} {isDsa ? "DSA Agent Portal" : "My Dashboard"}
                         </Link>
                       </Button>
-                      <Button
-                        variant="outline"
-                        className="rounded-xl"
-                        onClick={() => {
-                          const nextRole = isDsa ? "borrower" : "dsa"
-                          switchRole(nextRole)
-                          setOpen(false)
-                          router.push(nextRole === "dsa" ? "/dsa" : "/dashboard")
-                        }}
-                      >
-                        {isDsa ? "Switch To Borrower UI" : "Switch To DSA Portal"}
-                      </Button>
                       <Button variant="ghost" className="rounded-xl text-destructive" onClick={() => { logout(); setOpen(false) }}><LogOut /> Logout</Button>
                     </div>
                   ) : (
@@ -204,10 +182,10 @@ export function SiteHeader() {
   )
 }
 
-function UserMenu({ user, onSwitch, onLogout }: { user: User; onSwitch: () => void; onLogout: () => void }) {
+function UserMenu({ user, onLogout }: { user: User; onLogout: () => void }) {
   const isDsa = user.role === "dsa"
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <button className="flex items-center gap-2 rounded-xl border border-input bg-white py-1 pr-2.5 pl-1 text-sm font-semibold text-navy hover:bg-subtle" aria-label="Account menu">
           <span className="grid size-8 place-items-center rounded-lg bg-navy text-xs font-bold text-gold">{initials(user.name)}</span>
@@ -233,9 +211,6 @@ function UserMenu({ user, onSwitch, onLogout }: { user: User; onSwitch: () => vo
             <DropdownMenuItem asChild><Link href="/apply"><FileText /> Apply For A Loan</Link></DropdownMenuItem>
           </>
         )}
-        <DropdownMenuItem onClick={onSwitch}>
-          {isDsa ? <><UserRound /> Switch To Borrower UI</> : <><BriefcaseBusiness /> Switch To DSA / Agent UI</>}
-        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={onLogout} className="text-destructive focus:text-destructive"><LogOut /> Logout</DropdownMenuItem>
       </DropdownMenuContent>

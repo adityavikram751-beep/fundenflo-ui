@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ChartColumn, Compass, Eye, FileCheck, Handshake, Landmark, Layers, Mic, Scale, ShieldCheck, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -47,6 +48,9 @@ export default function AboutPage() {
             <div className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -bottom-24 -left-16 size-56 rounded-full bg-trust-blue/25 blur-2xl" />
             <div className="relative grid gap-4">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#f8fbff]">
+                <Image src="/brand/about-advisor.jpg" alt="FundenFlo MSME advisory" fill sizes="(max-width: 1024px) 100vw, 520px" className="object-cover" />
+              </div>
               <div className="font-heading text-2xl font-bold text-gold">Your Ambition. Our Direction.</div>
               {["Business & personal loans under one roof", "Speak, write or fill a form — your choice", "Document verification that strengthens your file", "Advisors who stay with you till disbursal"].map((x) => (
                 <div key={x} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-sm text-[#e4ecf7]"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold text-xs font-bold text-navy">✓</span>{x}</div>

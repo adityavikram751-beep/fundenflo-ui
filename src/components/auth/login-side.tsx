@@ -20,7 +20,7 @@ export function LoginSide({ compact = false, className }: { compact?: boolean; c
         Your Ambition.<br /><span className="text-gold">Our Direction.</span>
       </h2>
       <p className="relative mt-3 max-w-sm text-sm text-[#c9d4e3]">One login for your score, eligibility, offers and application tracking.</p>
-      <ul className="relative mt-7 grid gap-4">
+      <ul className="relative mt-7 mb-6 grid gap-4">
         {BENEFITS.slice(0, compact ? 3 : 4).map((b) => (
           <li key={b.t} className="flex gap-3">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 text-gold"><b.icon className="size-4.5" /></span>
