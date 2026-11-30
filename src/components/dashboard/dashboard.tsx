@@ -78,7 +78,7 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
   ]
 
   return (
-    <div className="ff-container grid items-start gap-6 py-8 lg:grid-cols-[230px_1fr]">
+    <div className="ff-container grid items-start gap-6 py-6 sm:py-8 lg:grid-cols-[230px_1fr] [&>*]:min-w-0">
       {/* ---------- side ---------- */}
       <aside className="hidden lg:sticky lg:top-24 lg:block">
         <Card className="py-4">
@@ -106,10 +106,10 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
       </aside>
 
       {/* ---------- main ---------- */}
-      <div className="grid min-w-0 gap-6">
-        <nav aria-label="Dashboard sections" className="flex gap-2 overflow-x-auto pb-1 lg:hidden">
+      <div className="grid min-w-0 gap-5 sm:gap-6">
+        <nav aria-label="Dashboard sections" className="sticky top-16 z-20 -mx-4 flex gap-2 overflow-x-auto border-b border-slate-200/70 bg-background/95 px-4 py-2.5 backdrop-blur sm:top-[72px] sm:-mx-6 sm:px-6 lg:hidden">
           {SIDE.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-white px-3.5 py-1.5 text-xs font-semibold text-navy shadow-xs hover:bg-subtle">
+            <a key={s.id} href={`#${s.id}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy shadow-2xs hover:bg-subtle">
               <s.icon className="size-3.5 text-trust-blue" /> {s.label}
             </a>
           ))}
@@ -132,7 +132,7 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
               <p className="mt-1 max-w-lg text-sm text-[#c9d4e3] sm:text-base">
                 {offer ? <>Your application with <b className="text-white">{offer.name}</b> is moving. Complete your documents to speed up sanction.</> : <>You&apos;re eligible for up to <b className="text-gold">{inr(r.eligible, { short: true })}</b>. Pick an offer to start your application.</>}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
                 <Button asChild className="h-10 rounded-xl bg-gold px-4 font-bold text-navy hover:bg-[#ffc727]"><Link href="/result"><Gauge /> Full Score Report</Link></Button>
                 <Button className="h-10 rounded-xl border border-white/25 bg-white/10 px-4 text-white hover:bg-white/20" onClick={() => openChat("Why is my score low?")}><Bot /> Ask Flo</Button>
               </div>
@@ -229,11 +229,11 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
                 {DOCS[p.type].map((d) => {
                   const ok = p.docs.includes(d.id)
                   return (
-                    <li key={d.id} className="flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm">
-                      <span className={cn("grid size-7 place-items-center rounded-md", ok ? "bg-success-soft text-success" : "bg-subtle text-muted-foreground")}>{ok ? <Check className="size-4" /> : <FileText className="size-4" />}</span>
-                      <span className="flex-1 font-medium text-navy">{d.name}{!d.req && <span className="ml-1 text-xs font-normal text-muted-foreground">(Optional)</span>}</span>
-                      {ok ? <span className="text-xs font-semibold text-success">Verified</span> : (
-                        <Button asChild size="xs" variant="outline"><Link href={`/apply?type=${p.type}`}><Upload /> Upload</Link></Button>
+                    <li key={d.id} className="flex flex-wrap items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm">
+                      <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", ok ? "bg-success-soft text-success" : "bg-subtle text-muted-foreground")}>{ok ? <Check className="size-4" /> : <FileText className="size-4" />}</span>
+                      <span className="min-w-0 flex-1 font-medium text-navy">{d.name}{!d.req && <span className="ml-1 text-xs font-normal text-muted-foreground">(Optional)</span>}</span>
+                      {ok ? <span className="shrink-0 text-xs font-semibold text-success">Verified</span> : (
+                        <Button asChild size="xs" variant="outline" className="shrink-0"><Link href={`/apply?type=${p.type}`}><Upload /> Upload</Link></Button>
                       )}
                     </li>
                   )
@@ -291,10 +291,10 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
             ].map(([Icon, t, time], i) => {
               const I = Icon as React.ElementType
               return (
-                <div key={i} className="flex items-center gap-3">
-                  <span className="grid size-8 place-items-center rounded-lg bg-subtle text-trust-blue"><I className="size-4" /></span>
-                  <span className="flex-1 text-navy">{t as string}</span>
-                  <span className="text-xs text-muted-foreground">{time as string}</span>
+                <div key={i} className="flex items-start gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-subtle text-trust-blue"><I className="size-4" /></span>
+                  <span className="min-w-0 flex-1 text-navy">{t as string}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{time as string}</span>
                 </div>
               )
             })}

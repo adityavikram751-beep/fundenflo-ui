@@ -44,16 +44,16 @@ export default async function LoanDetailPage({ params }: PageProps<"/loans/[id]"
               </span>
               <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">{p.name}</h1>
               <p className="mt-3 max-w-xl text-lg text-[#c9d4e3]">{c.tagline}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button asChild className="h-12 rounded-xl bg-gold px-6 font-bold text-navy hover:bg-[#ffc727]"><ProtectedLink href={`/apply?type=${p.seg}&product=${p.id}`}>Check Eligibility <ArrowRight /></ProtectedLink></Button>
-                <Button asChild variant="outline" className="h-12 rounded-xl border-white/25 bg-white/10 px-6 font-semibold text-white hover:bg-white/20 hover:text-white"><ProtectedLink href="/assess"><Mic /> Speak Your Requirement</ProtectedLink></Button>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button asChild className="h-12 w-full rounded-xl bg-gold px-6 font-bold text-navy hover:bg-[#ffc727] sm:w-auto"><ProtectedLink href={`/apply?type=${p.seg}&product=${p.id}`}>Check Eligibility <ArrowRight /></ProtectedLink></Button>
+                <Button asChild variant="outline" className="h-12 w-full rounded-xl border-white/25 bg-white/10 px-6 font-semibold text-white hover:bg-white/20 hover:text-white sm:w-auto"><ProtectedLink href="/assess"><Mic /> Speak Your Requirement</ProtectedLink></Button>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-3 [&>*]:min-w-0">
               {[["Rate From", p.rate], ["Up To", p.max], ["Tenure", p.tenure]].map(([k, v]) => (
-                <div key={k} className="rounded-2xl border border-white/10 bg-white/10 p-3 text-center backdrop-blur sm:p-4">
+                <div key={k} className="rounded-2xl border border-white/10 bg-white/10 p-2.5 text-center backdrop-blur sm:p-4">
                   <div className="text-[10px] font-semibold tracking-wider text-[#9fb0d0] uppercase sm:text-[11px]">{k}</div>
-                  <div className="ff-num mt-1 font-heading text-base font-bold text-white sm:text-xl">{v}</div>
+                  <div className="ff-num mt-1 font-heading text-sm font-bold leading-tight break-words text-white sm:text-xl">{v}</div>
                 </div>
               ))}
             </div>
@@ -86,11 +86,11 @@ export default async function LoanDetailPage({ params }: PageProps<"/loans/[id]"
           <Card>
             <CardHeader><CardTitle className="font-heading text-lg font-semibold text-navy">Fees & Charges</CardTitle></CardHeader>
             <CardContent>
-              <div className="overflow-hidden rounded-xl border">
+              <div className="overflow-x-auto rounded-xl border">
                 <table className="w-full text-sm">
                   <tbody className="divide-y">
                     {[["Interest Rate", `From ${p.rate} p.a. — final rate depends on your FundenFlo Score`], ["Processing Fee", c.processing], ["Collateral", c.collateral], ["Prepayment", p.seg === "individual" ? "Nil on floating-rate loans for individuals" : "Usually 2–4% on the prepaid amount; nil at select lenders"], ["FundenFlo Advisory Fee", "Free eligibility check · no hidden charges"]].map(([k, v]) => (
-                      <tr key={k}><td className="w-32 bg-subtle/60 px-3 py-3 font-semibold text-muted-foreground sm:w-48 sm:px-4">{k}</td><td className="px-3 py-3 text-navy sm:px-4">{v}</td></tr>
+                      <tr key={k}><td className="w-28 bg-subtle/60 px-3 py-3 text-xs font-semibold text-muted-foreground sm:w-48 sm:px-4 sm:text-sm">{k}</td><td className="px-3 py-3 text-xs break-words text-navy sm:px-4 sm:text-sm">{v}</td></tr>
                     ))}
                   </tbody>
                 </table>

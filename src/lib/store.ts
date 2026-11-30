@@ -12,9 +12,21 @@ export const KEYS = {
   user: "ff_user",
   users: "ff_users",
   assessment: "ff_assessment",
+  dsa: "ff_dsa",
 } as const
 
-export interface User { phone: string; name: string; email?: string; at: string }
+export type UserRole = "borrower" | "dsa"
+export type PartnerKind = "dsa" | "ca" | "connector"
+
+export interface User {
+  phone: string
+  name: string
+  email?: string
+  role?: UserRole
+  firmName?: string
+  firmKind?: PartnerKind
+  at: string
+}
 
 export interface SavedResult {
   source: "wizard" | "assessment"

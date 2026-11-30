@@ -157,10 +157,10 @@ export function ScoreReport({ result: r, compactHeader = false }: { result: Scor
 
 function Kpi({ icon: Icon, label, value, sub, bar }: { icon: React.ElementType; label: string; value: string; sub?: string; bar?: number }) {
   return (
-    <div className="rounded-xl border bg-subtle/60 p-3 sm:p-3.5">
-      <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-muted-foreground uppercase"><Icon className="size-3.5 shrink-0" /> {label}</div>
+    <div className="min-w-0 rounded-xl border border-slate-200/80 bg-[#fafcff] p-3 sm:p-3.5">
+      <div className="flex items-center gap-1.5 truncate text-[10px] font-bold tracking-wider text-muted-foreground uppercase sm:text-[11px]"><Icon className="size-3.5 shrink-0 text-trust-blue" /> {label}</div>
       <div className="ff-num mt-1 font-heading text-xl font-bold text-navy sm:text-2xl">{value}</div>
-      {sub && <div className="text-xs text-muted-foreground">{sub}</div>}
+      {sub && <div className="truncate text-xs text-muted-foreground">{sub}</div>}
       {bar != null && (
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-track">
           <div className="h-full rounded-full bg-chart-1" style={{ width: `${bar * 100}%` }} />
@@ -220,7 +220,7 @@ function Simulator({ r }: { r: ScoreResult }) {
               <span className="ff-num text-sm font-bold text-success">+{imp.gain} Pts</span>
             </label>
           ))}
-          <div className="flex gap-2 pt-3">
+          <div className="flex flex-wrap gap-2 pt-3">
             <Button size="sm" variant="outline" onClick={() => setSel(r.improvements.map((i) => i.id))}>Select All</Button>
             <Button size="sm" variant="ghost" onClick={() => setSel([])}>Clear</Button>
           </div>

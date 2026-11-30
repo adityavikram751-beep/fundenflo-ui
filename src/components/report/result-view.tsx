@@ -32,18 +32,18 @@ export function ResultView() {
 
   const p = result.profile
   return (
-    <div className="grid gap-6">
-      <Card className="py-4">
-        <CardContent className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <span className="inline-flex items-center gap-2 font-semibold text-navy"><User className="size-4 text-trust-blue" /> {p.name || "Applicant"}{p.businessName ? ` · ${p.businessName}` : ""}</span>
-            <span className="inline-flex items-center gap-2 text-muted-foreground"><FileText className="size-4" /> {productById(p.product).name}</span>
-            <span className="inline-flex items-center gap-2 text-muted-foreground"><CalendarDays className="size-4" /> {new Date(saved.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</span>
+    <div className="grid min-w-0 gap-6">
+      <Card className="border-slate-200/90 py-4 shadow-xs">
+        <CardContent className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <span className="inline-flex items-center gap-2 font-semibold text-navy"><User className="size-4 shrink-0 text-trust-blue" /> {p.name || "Applicant"}{p.businessName ? ` · ${p.businessName}` : ""}</span>
+            <span className="inline-flex items-center gap-2 text-muted-foreground"><FileText className="size-4 shrink-0" /> {productById(p.product).name}</span>
+            <span className="inline-flex items-center gap-2 text-muted-foreground"><CalendarDays className="size-4 shrink-0" /> {new Date(saved.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</span>
             <span className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-semibold text-navy">
               From Application Form
             </span>
           </div>
-          <Button asChild variant="outline" size="sm" className="no-print">
+          <Button asChild variant="outline" size="sm" className="no-print w-full rounded-xl sm:w-auto">
             <Link href="/apply"><PencilLine /> Edit Details</Link>
           </Button>
         </CardContent>

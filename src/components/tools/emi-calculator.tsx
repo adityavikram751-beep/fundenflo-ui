@@ -45,10 +45,10 @@ export function EmiCalculator() {
         <CardDescription>Drag the sliders or pick a preset</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="grid content-start gap-7">
-          <div className="flex flex-wrap gap-2">
+        <div className="grid min-w-0 content-start gap-6 sm:gap-7">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {PRESETS.map((p) => (
-              <button key={p.l} onClick={() => { setAmount(p.amount); setRate(p.rate); setMonths(p.months) }} className="rounded-full border border-input bg-white px-3 py-1 text-xs font-semibold text-navy hover:border-trust-blue hover:bg-subtle">
+              <button key={p.l} onClick={() => { setAmount(p.amount); setRate(p.rate); setMonths(p.months) }} className="rounded-full border border-input bg-white px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-trust-blue hover:bg-subtle">
                 {p.l} Loan
               </button>
             ))}
@@ -58,14 +58,14 @@ export function EmiCalculator() {
           <SliderRow label="Tenure" value={months < 12 ? `${months} Months` : `${+(months / 12).toFixed(1)} Years`} min={6} max={360} step={6} v={months} onChange={setMonths} />
         </div>
 
-        <div className="rounded-2xl border bg-background p-6">
+        <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-[#fafcff] p-4 shadow-2xs sm:p-6">
           <div className="text-center">
             <div className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Monthly EMI</div>
-            <div className="ff-num font-heading text-4xl font-bold text-navy">{inr(e)}</div>
+            <div className="ff-num font-heading text-3xl font-bold text-navy sm:text-4xl">{inr(e)}</div>
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-6">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <Donut parts={[{ label: "Principal", value: amount, color: "var(--color-chart-1)" }, { label: "Interest", value: interest, color: "var(--color-chart-2)" }]} />
-            <div className="grid gap-2.5 text-sm">
+            <div className="grid w-full gap-2.5 text-sm sm:w-auto">
               <LegendRow color="var(--color-chart-1)" label="Principal" value={inr(amount, { short: true })} />
               <LegendRow color="var(--color-chart-2)" label="Total Interest" value={inr(interest, { short: true })} />
               <div className="mt-1 border-t pt-2.5"><LegendRow label="Total Payable" value={inr(total, { short: true })} /></div>

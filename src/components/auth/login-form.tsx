@@ -1,21 +1,45 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, CircleCheck, LoaderCircle, Lock, MessageSquareText, PencilLine, Smartphone, UserRound } from "lucide-react"
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CircleCheck, LoaderCircle, Lock, MessageSquareText, PencilLine, Smartphone, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 import { Input } from "@/components/ui/input"
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
 import { isValidMobile, knownUser, maskPhone, signIn } from "@/lib/auth"
-import type { User } from "@/lib/store"
+import type { PartnerKind, User, UserRole } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
 type Step = "phone" | "otp" | "profile"
 const RESEND_SECS = 30
 const MAX_TRIES = 3
 
-/** Phone → OTP → (new users) name & consent. Demo: the OTP arrives as an on-screen "SMS". */
-export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isNew: boolean) => void; reason?: string; className?: string }) {
+const ROLES: { id: UserRole; label: string; hint: string; icon: typeof UserRound }[] = [
+  { id: "borrower", label: "Loan Borrower", hint: "For yourself or your business", icon: UserRound },
+  { id: "dsa", label: "DSA / Loan Agent", hint: "Refer and file cases for clients", icon: BriefcaseBusiness },
+]
+
+const PARTNER_KINDS: { id: PartnerKind; label: string }[] = [
+  { id: "dsa", label: "DSA / Loan Agency" },
+  { id: "ca", label: "CA Firm" },
+  { id: "connector", label: "Connector" },
+]
+
+/** Phone → OTP → (new users) name & consent, with Borrower / DSA Agent role switch. */
+export function LoginForm({
+  onDone,
+  reason,
+  defaultRole = "borrower",
+  lockRole = false,
+  className,
+}: {
+  onDone: (u: User, isNew: boolean) => void
+  reason?: string
+  defaultRole?: UserRole
+  lockRole?: boolean
+  className?: string
+}) {
+  const [role, setRole] = useState<UserRole>(defaultRole)
   const [step, setStep] = useState<Step>("phone")
   const [phone, setPhone] = useState("")
   const [whatsapp, setWhatsapp] = useState(true)
@@ -29,6 +53,8 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
   const [shake, setShake] = useState(false)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [firmName, setFirmName] = useState("")
+  const [firmKind, setFirmKind] = useState<PartnerKind>("dsa")
   const [consent, setConsent] = useState(true)
   const phoneRef = useRef<HTMLInputElement>(null)
   const otpRef = useRef<HTMLInputElement>(null)
@@ -51,7 +77,7 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
     setTimeout(() => {
       const c = String(Math.floor(100000 + Math.random() * 900000))
       setCode(c); setOtp(""); setTries(0); setLeft(RESEND_SECS); setBusy(false); setStep("otp")
-      setTimeout(() => setSms(true), resend ? 600 : 1200) // the "SMS" lands a moment later
+      setTimeout(() => setSms(true), resend ? 600 : 1200)
     }, 900)
   }
 
@@ -63,25 +89,37 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
       if (value !== code) {
         const t = tries + 1
         setTries(t); setOtp("")
-        setTimeout(() => otpRef.current?.focus(), 0) // keep the cursor in the OTP boxes for a retry
+        setTimeout(() => otpRef.current?.focus(), 0)
         return fail(t >= MAX_TRIES ? "Too many wrong attempts. Please request a new OTP." : `Incorrect OTP. ${MAX_TRIES - t} attempt${MAX_TRIES - t > 1 ? "s" : ""} left.`)
       }
       const known = knownUser(phone)
-      if (known) onDone(signIn(phone, known.name, known.email), false)
-      else setStep("profile")
+      if (known) {
+        const defaultFirm = role === "dsa" ? known.firmName || `${known.name.split(" ")[0]} Capital & Loan Advisory` : known.firmName
+        onDone(signIn(phone, known.name, known.email, { role, firmName: defaultFirm, firmKind: known.firmKind ?? (role === "dsa" ? "dsa" : undefined) }), false)
+      } else {
+        setStep("profile")
+      }
     }, 700)
   }
 
   const finish = () => {
     if (name.trim().length < 2) return fail("Please enter your full name.")
+    if (role === "dsa" && firmName.trim().length < 2) return fail("Please enter your DSA firm or agency name.")
     if (!consent) return fail("Please accept the consent to continue.")
-    onDone(signIn(phone, name.trim(), email.trim() || undefined), true)
+    onDone(
+      signIn(phone, name.trim(), email.trim() || undefined, {
+        role,
+        firmName: role === "dsa" ? firmName.trim() : undefined,
+        firmKind: role === "dsa" ? firmKind : undefined,
+      }),
+      true,
+    )
   }
 
   return (
     <div className={cn("w-full", className)}>
       {/* progress dots */}
-      <div className="mb-6 flex items-center gap-2" aria-hidden>
+      <div className="mb-5 flex items-center gap-2" aria-hidden>
         {(["phone", "otp", "profile"] as Step[]).map((s, i) => (
           <span key={s} className={cn("h-1.5 rounded-full transition-all", step === s ? "w-8 bg-gold" : i < ["phone", "otp", "profile"].indexOf(step) ? "w-4 bg-success" : "w-4 bg-track")} />
         ))}
@@ -89,11 +127,48 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
 
       {step === "phone" && (
         <form onSubmit={(e) => { e.preventDefault(); sendOtp() }} className="animate-in fade-in">
-          <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-info-soft/60 text-navy-pressed"><Smartphone className="size-6" /></span>
-          <h2 className="text-2xl font-bold">Login Or Sign Up</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{reason ?? "Enter your mobile number — we'll send you a one-time password."}</p>
+          <div className="flex items-center gap-3">
+            <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", role === "dsa" ? "bg-gold-soft text-gold-ink" : "bg-info-soft/60 text-navy-pressed")}>
+              {role === "dsa" ? <BriefcaseBusiness className="size-5" /> : <Smartphone className="size-5" />}
+            </span>
+            <div>
+              <h2 className="text-xl font-bold sm:text-2xl">Login Or Sign Up</h2>
+              <p className="text-xs text-muted-foreground sm:text-sm">
+                {reason ?? (role === "dsa" ? "Access your DSA / Loan Agent partner desk." : "Enter your mobile number — we'll send you a one-time password.")}
+              </p>
+            </div>
+          </div>
 
-          <label htmlFor="login-phone" className="mt-6 mb-1.5 block text-sm font-semibold text-navy">Mobile Number</label>
+          {!lockRole && (
+            <div className="mt-5">
+              <div className="mb-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">Login As</div>
+              <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Login role">
+                {ROLES.map((r) => {
+                  const active = role === r.id
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setRole(r.id)}
+                      className={cn(
+                        "flex flex-col items-start gap-1 rounded-xl border-[1.5px] p-3 text-left transition-all",
+                        active ? "border-trust-blue bg-[#f3f8ff] shadow-2xs ring-2 ring-trust-blue/15" : "border-slate-200 bg-white hover:border-slate-300",
+                      )}
+                    >
+                      <span className={cn("inline-flex items-center gap-1.5 text-sm font-bold", active ? "text-trust-blue" : "text-navy")}>
+                        <r.icon className="size-4 shrink-0" /> {r.label}
+                      </span>
+                      <span className="text-[11px] leading-snug text-muted-foreground">{r.hint}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
+          <label htmlFor="login-phone" className="mt-5 mb-1.5 block text-sm font-semibold text-navy">Mobile Number</label>
           <div className={cn("flex h-12 overflow-hidden rounded-xl border-[1.5px] border-input bg-white focus-within:border-trust-blue focus-within:ring-3 focus-within:ring-trust-blue/15", shake && "animate-[shake_.4s]", err && "border-destructive")}>
             <span className="flex items-center gap-1.5 border-r bg-subtle px-3 text-sm font-semibold text-navy">+91</span>
             <input
@@ -114,14 +189,14 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
 
           <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm text-muted-foreground">
             <Checkbox checked={whatsapp} onCheckedChange={(v) => setWhatsapp(v === true)} />
-            Get loan updates on <b className="font-semibold text-[#128c4b]">WhatsApp</b>
+            Get {role === "dsa" ? "lead & payout" : "loan"} updates on <b className="font-semibold text-[#128c4b]">WhatsApp</b>
           </label>
 
           <Button type="submit" disabled={busy} className="mt-6 h-12 w-full rounded-xl bg-gold text-base font-bold text-navy hover:bg-[#ffc727]">
             {busy ? <><LoaderCircle className="animate-spin" /> Sending OTP…</> : <>Get OTP <ArrowRight /></>}
           </Button>
           <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
-            <Lock className="mt-0.5 size-3.5 shrink-0" /> By continuing you agree to FundenFlo&apos;s Terms of Use & Privacy Policy. We never share your number without consent.
+            <Lock className="mt-0.5 size-3.5 shrink-0" /> By continuing you agree to FundenFlo&apos;s Terms Of Use & Privacy Policy. We never share your number without consent.
           </p>
         </form>
       )}
@@ -131,6 +206,9 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
           <button type="button" onClick={() => { setStep("phone"); setErr(null); setSms(false) }} className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-navy">
             <ArrowLeft className="size-4" /> Back
           </button>
+          <div className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-[#f3f8ff] px-2.5 py-0.5 text-[11px] font-bold text-trust-blue">
+            {role === "dsa" ? "DSA / Loan Agent Login" : "Loan Borrower Login"}
+          </div>
           <h2 className="text-2xl font-bold">Verify Your Number</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Enter the 6-digit OTP sent to <b className="ff-num text-navy">{maskPhone(phone)}</b>
@@ -178,25 +256,61 @@ export function LoginForm({ onDone, reason, className }: { onDone: (u: User, isN
 
       {step === "profile" && (
         <form onSubmit={(e) => { e.preventDefault(); finish() }} className="animate-in fade-in">
-          <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-success-soft text-success"><UserRound className="size-6" /></span>
-          <h2 className="text-2xl font-bold">Almost Done!</h2>
-          <p className="mt-1 text-sm text-muted-foreground"><CircleCheck className="mr-1 inline size-4 text-success" />{maskPhone(phone)} verified. Tell us your name to set up your account.</p>
-          <div className="mt-6 grid gap-4">
+          <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-success-soft text-success">
+            {role === "dsa" ? <Building2 className="size-6" /> : <UserRound className="size-6" />}
+          </span>
+          <h2 className="text-2xl font-bold">{role === "dsa" ? "Set Up Your Partner Profile" : "Almost Done!"}</h2>
+          <p className="mt-1 text-sm text-muted-foreground"><CircleCheck className="mr-1 inline size-4 text-success" />{maskPhone(phone)} verified. {role === "dsa" ? "Tell us about you and your agency." : "Tell us your name to set up your account."}</p>
+          <div className="mt-5 grid gap-4">
             <div>
-              <label htmlFor="login-name" className="mb-1.5 block text-sm font-semibold text-navy">Full Name (As Per PAN)</label>
-              <Input id="login-name" autoFocus value={name} onChange={(e) => { setName(e.target.value); setErr(null) }} placeholder="E.g. Priya Nair" className="h-12 rounded-xl bg-white text-base" />
+              <label htmlFor="login-name" className="mb-1.5 block text-sm font-semibold text-navy">Full Name {role === "borrower" && "(As Per PAN)"}</label>
+              <Input id="login-name" autoFocus value={name} onChange={(e) => { setName(e.target.value); setErr(null) }} placeholder={role === "dsa" ? "E.g. Aditya Sharma" : "E.g. Priya Nair"} className="h-11 rounded-xl bg-white text-base" />
             </div>
+
+            {role === "dsa" && (
+              <>
+                <div>
+                  <label htmlFor="login-firm" className="mb-1.5 block text-sm font-semibold text-navy">Firm / Agency Name</label>
+                  <Input id="login-firm" value={firmName} onChange={(e) => { setFirmName(e.target.value); setErr(null) }} placeholder="E.g. Aditya Capital & Loan Advisory" className="h-11 rounded-xl bg-white text-base" />
+                </div>
+                <div>
+                  <span className="mb-1.5 block text-sm font-semibold text-navy">Firm Type</span>
+                  <div className="grid grid-cols-3 gap-2">
+                    {PARTNER_KINDS.map((k) => (
+                      <button
+                        key={k.id}
+                        type="button"
+                        onClick={() => setFirmKind(k.id)}
+                        className={cn(
+                          "rounded-xl border px-2.5 py-2 text-xs font-semibold transition-all",
+                          firmKind === k.id ? "border-trust-blue bg-[#f3f8ff] text-trust-blue" : "border-slate-200 bg-white text-navy hover:border-slate-300",
+                        )}
+                      >
+                        {k.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
             <div>
               <label htmlFor="login-email" className="mb-1.5 block text-sm font-semibold text-navy">Email <span className="font-normal text-muted-foreground">(Optional)</span></label>
-              <Input id="login-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="h-12 rounded-xl bg-white text-base" />
+              <Input id="login-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="h-11 rounded-xl bg-white text-base" />
             </div>
             <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border bg-background p-3.5 text-xs leading-relaxed text-muted-foreground">
               <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-0.5" />
-              <span>I authorise FundenFlo and its lending partners to fetch my credit report (soft check — no impact on my score) and contact me about loan offers via call, SMS, email or WhatsApp.</span>
+              <span>
+                {role === "dsa"
+                  ? "I authorise FundenFlo to register my partner firm, manage protected client leads and track commission payouts."
+                  : "I authorise FundenFlo and its lending partners to fetch my credit report (soft check — no impact on my score) and contact me about loan offers via call, SMS, email or WhatsApp."}
+              </span>
             </label>
           </div>
           {err && <p role="alert" className="mt-3 text-sm text-destructive">{err}</p>}
-          <Button type="submit" className="mt-6 h-12 w-full rounded-xl bg-gold text-base font-bold text-navy hover:bg-[#ffc727]">Create Account & Continue <ArrowRight /></Button>
+          <Button type="submit" className="mt-6 h-12 w-full rounded-xl bg-gold text-base font-bold text-navy hover:bg-[#ffc727]">
+            {role === "dsa" ? "Enter DSA Agent Portal" : "Create Account & Continue"} <ArrowRight />
+          </Button>
         </form>
       )}
     </div>

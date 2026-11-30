@@ -116,6 +116,7 @@
   }
   html {
     @apply font-sans scroll-smooth overflow-x-clip;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-background text-foreground antialiased overflow-x-clip capitalize;
@@ -132,7 +133,7 @@
 }
 
 @layer components {
-  .ff-container { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .ff-container { @apply mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8; }
   .ff-eyebrow {
     @apply inline-flex items-center gap-2 rounded-full bg-info-soft/70 px-3 py-1 text-xs font-semibold tracking-wider text-navy-pressed uppercase;
   }

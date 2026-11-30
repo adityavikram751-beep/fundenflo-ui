@@ -337,7 +337,7 @@ export function ApplyWizard({ initialType, initialProduct }: { initialType?: App
             <div className="animate-in fade-in">
               <h2 className="text-2xl font-bold">What Do You Need?</h2>
               <p className="mt-1 text-muted-foreground">Choose a product, then set the loan amount.</p>
-              <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+              <div className="mt-6 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
                 {PRODUCTS.filter((p) => p.seg === w.type).map((p) => (
                   <button
                     key={p.id}

@@ -22,7 +22,11 @@ const LANGS = [
 export function VoiceComposer({ text, onText, textRef }: { text: string; onText: (t: string | ((prev: string) => string)) => void; textRef?: React.RefObject<HTMLTextAreaElement | null> }) {
   const [lang, setLang] = useState("en-IN")
   const typing = useRef<ReturnType<typeof setInterval> | null>(null)
-  const speech = useSpeech((chunk) => onText((prev) => `${prev}${prev && !/\s$/.test(prev) ? " " : ""}${devanagariToHinglish(chunk)}`))
+  const speech = useSpeech((chunk) => {
+    const converted = devanagariToHinglish(chunk).trim()
+    if (!converted) return
+    onText((prev) => `${prev}${prev && !/\s$/.test(prev) ? " " : ""}${converted}`)
+  })
 
   const playExample = (t: string) => {
     if (typing.current) clearInterval(typing.current)

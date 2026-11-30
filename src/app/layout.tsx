@@ -1,9 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, Poppins } from "next/font/google"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
-import { ChatWidget } from "@/components/chat-widget"
+import { AppShell } from "@/components/app-shell"
 import { Toaster } from "@/components/toaster"
 import { LoginDialog } from "@/components/auth/login-dialog"
 import "./globals.css"
@@ -21,10 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} ${poppins.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <TooltipProvider delayDuration={150}>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <ChatWidget />
+          <AppShell>{children}</AppShell>
           <LoginDialog />
           <Toaster />
         </TooltipProvider>

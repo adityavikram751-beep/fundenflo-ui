@@ -30,9 +30,9 @@ export function EligibilityCalculator() {
           <SliderRow label="Interest Rate (p.a.)" value={`${rate}%`} min={7} max={20} step={0.25} v={rate} onChange={setRate} />
           <SliderRow label="Tenure" value={`${+(months / 12).toFixed(1)} Years`} min={12} max={360} step={12} v={months} onChange={setMonths} />
         </div>
-        <div className="ff-navy-grad flex flex-col rounded-2xl p-6 text-white">
+        <div className="ff-navy-grad flex flex-col rounded-2xl p-5 text-white sm:p-6">
           <div className="text-xs font-semibold tracking-wider text-[#b8c6e3] uppercase">You Can Borrow Up To</div>
-          <div className="ff-num mt-1 font-heading text-4xl font-bold text-gold">{inr(amount, { short: true })}</div>
+          <div className="ff-num mt-1 font-heading text-3xl font-bold text-gold sm:text-4xl">{inr(amount, { short: true })}</div>
           <div className="mt-1 text-sm text-[#c9d4e3]">With a max EMI of {inr(maxEmi)} / month</div>
           <div className="mt-6">
             <div className="mb-1.5 flex justify-between text-xs text-[#b8c6e3]"><span>EMI Capacity Already Used By Existing Loans</span><b className="ff-num text-white">{Math.round(usedPct)}%</b></div>

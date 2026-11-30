@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 
 interface SpeechAlt { transcript: string }
 interface SpeechResult { isFinal: boolean; 0: SpeechAlt; length: number }
-interface SpeechEvent { resultIndex: number; results: { length: number; [i: number]: SpeechResult } }
+interface SpeechEvent { resultIndex: number; results: { length: number;[i: number]: SpeechResult } }
 interface Recognition {
   lang: string; continuous: boolean; interimResults: boolean
   start(): void; stop(): void; abort(): void
@@ -20,7 +20,7 @@ const getCtor = (): RecognitionCtor | null => {
   const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor }
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
 }
-const noop = () => () => {}
+const noop = () => () => { }
 
 export function useSpeech(onFinal: (text: string) => void) {
   const supported = useSyncExternalStore(noop, () => !!getCtor(), () => false)
@@ -29,6 +29,7 @@ export function useSpeech(onFinal: (text: string) => void) {
   const [error, setError] = useState<string | null>(null)
   const rec = useRef<Recognition | null>(null)
   const wanted = useRef(false) // keep listening across the browser's auto-stops
+  const sessionRef = useRef(0) // ignores stale callbacks after restart / language switch
   const finalRef = useRef(onFinal)
   useEffect(() => { finalRef.current = onFinal })
 
@@ -42,39 +43,112 @@ export function useSpeech(onFinal: (text: string) => void) {
   const start = useCallback((lang: string) => {
     const Ctor = getCtor()
     if (!Ctor) { setError("Voice input isn't supported in this browser — please use Chrome or Edge, or type instead."); return }
-    rec.current?.abort()
+
+    const mySession = ++sessionRef.current
+    if (rec.current) {
+      rec.current.onresult = null
+      rec.current.onerror = null
+      rec.current.onend = null
+      rec.current.abort()
+      rec.current = null
+    }
+
+    const isAndroid = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent)
+    const committed = new Set<number>()
+    let lastFinal = ""
+    let lastFinalAt = 0
+    let noSpeech = false
+
+    const emitChunk = (raw: string) => {
+      const clean = raw.replace(/\s+/g, " ").trim()
+      if (!clean) return
+      const now = Date.now()
+      const prevLower = lastFinal.toLowerCase()
+      const nextLower = clean.toLowerCase()
+
+      // Guard against Android/Chrome re-emitting the exact same final transcript back-to-back
+      if (prevLower && nextLower === prevLower && now - lastFinalAt < 3500) return
+
+      // Guard against Chrome expanding an already-committed prefix ("aditya" -> "aditya sharma")
+      if (prevLower && nextLower.startsWith(`${prevLower} `) && now - lastFinalAt < 3500) {
+        const suffix = clean.slice(lastFinal.length).trim()
+        lastFinal = clean
+        lastFinalAt = now
+        if (suffix) finalRef.current(suffix)
+        return
+      }
+
+      lastFinal = clean
+      lastFinalAt = now
+      finalRef.current(clean)
+    }
+
     const r = new Ctor()
     r.lang = lang
-    r.continuous = true
+    // Android Chrome duplicates continuous results when continuous=true; restarting onend captures one clean phrase per turn
+    r.continuous = !isAndroid
     r.interimResults = true
     r.onresult = (e) => {
+      if (sessionRef.current !== mySession) return
+      noSpeech = false
       let live = ""
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const res = e.results[i]
-        if (res.isFinal) finalRef.current(res[0].transcript.trim())
-        else live += res[0].transcript
+        for (let i = 0; i < e.results.length; i++) {
+          if (committed.has(i)) continue
+          const res = e.results[i]
+          if (res.isFinal) {
+            committed.add(i)
+            emitChunk(res[0]?.transcript ?? "")
+          } else {
+            live += res[0]?.transcript ?? ""
+          }
+        }
+        setInterim(live)
       }
-      setInterim(live)
-    }
-    r.onerror = (e) => {
-      if (e.error === "no-speech" || e.error === "aborted") return
-      setError(e.error === "not-allowed" || e.error === "service-not-allowed"
-        ? "Microphone permission was blocked. Allow mic access in the browser's address bar and try again."
-        : `Voice input stopped (${e.error}). You can keep typing.`)
-      wanted.current = false
-      setListening(false)
-    }
-    r.onend = () => {
-      if (wanted.current) { try { r.start() } catch { /* already restarting */ } }
-      else { setListening(false); setInterim("") }
-    }
-    rec.current = r
-    wanted.current = true
-    setError(null)
-    try { r.start(); setListening(true) } catch { setError("Couldn't start the microphone. Please try again.") }
-  }, [])
+      r.onerror = (e) => {
+        if (sessionRef.current !== mySession) return
+        if (e.error === "no-speech") { noSpeech = true; return }
+        if (e.error === "aborted") return
+        setError(e.error === "not-allowed" || e.error === "service-not-allowed"
+          ? "Microphone permission was blocked. Allow mic access in the browser's address bar and try again."
+          : `Voice input stopped (${e.error}). You can keep typing.`)
+        wanted.current = false
+        setListening(false)
+        setInterim("")
+      }
+      r.onend = () => {
+        if (sessionRef.current !== mySession) return
+        if (wanted.current) {
+          if (isAndroid && noSpeech) {
+            wanted.current = false
+            setListening(false)
+            setInterim("")
+            return
+          }
+          committed.clear()
+          noSpeech = false
+          try { r.start() } catch { /* already restarting */ }
+        } else {
+          setListening(false)
+          setInterim("")
+        }
+      }
+      rec.current = r
+      wanted.current = true
+      setError(null)
+      setInterim("")
+      try { r.start(); setListening(true) } catch { setError("Couldn't start the microphone. Please try again.") }
+    }, [])
 
-  useEffect(() => () => { wanted.current = false; rec.current?.abort() }, [])
+  useEffect(() => () => {
+    sessionRef.current += 1
+    wanted.current = false
+    if (rec.current) {
+      rec.current.onresult = null
+      rec.current.onerror = null
+      rec.current.onend = null
+      rec.current.abort()
+    }
+  }, [])
 
   return { supported, listening, interim, error, start, stop }
 }

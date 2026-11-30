@@ -39,13 +39,13 @@ export function ContactForm() {
 
   const field = "h-11 bg-white"
   return (
-    <Card>
+    <Card className="border-slate-200/90 shadow-[0_18px_44px_-14px_rgb(10_25_47/0.12)]">
       <CardHeader>
         <CardTitle className="font-heading text-xl font-semibold text-navy">Request A Callback</CardTitle>
         <CardDescription>Free advice · no obligation · response within 2 working hours</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={submit} className="grid min-w-0 gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-sm font-semibold text-navy">Full Name<Input className={field} value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="Your Name" /></label>
           <label className="grid gap-1.5 text-sm font-semibold text-navy">Mobile Number
             <div className="flex h-11 overflow-hidden rounded-lg border border-input bg-white focus-within:border-trust-blue">

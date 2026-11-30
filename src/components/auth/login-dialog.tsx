@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { LoginForm } from "@/components/auth/login-form"
 import { LoginSide } from "@/components/auth/login-side"
@@ -8,6 +9,7 @@ import { takePendingLoginAction } from "@/lib/auth"
 
 /** Global "login required" popup — opened via requestLogin() / withLogin() */
 export function LoginDialog() {
+  const router = useRouter()
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState<string | undefined>()
   const [key, setKey] = useState(0)
@@ -15,7 +17,7 @@ export function LoginDialog() {
   useEffect(() => {
     const on = (e: Event) => {
       setReason((e as CustomEvent<string | undefined>).detail)
-      setKey((k) => k + 1) // fresh form each time
+      setKey((k) => k + 1)
       setOpen(true)
     }
     window.addEventListener("ff-login-open", on)
@@ -37,7 +39,8 @@ export function LoginDialog() {
                 setOpen(false)
                 toast(isNew ? `Welcome to FundenFlo, ${u.name.split(" ")[0]}!` : `Welcome back, ${u.name.split(" ")[0]}!`)
                 const next = takePendingLoginAction()
-                if (next) setTimeout(next, 250)
+                if (u.role === "dsa") router.push("/dsa")
+                else if (next) setTimeout(next, 250)
               }}
             />
           </div>

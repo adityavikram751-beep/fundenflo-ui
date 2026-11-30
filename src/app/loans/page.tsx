@@ -14,7 +14,7 @@ export default function LoansPage() {
           <ProtectedLink href="/assess"><Mic /> Not Sure? Just Tell Us</ProtectedLink>
         </Button>
       </PageHero>
-      <div className="ff-container relative -mt-12 pb-10 sm:-mt-16">
+      <div className="ff-container relative -mt-10 min-w-0 pb-10 sm:-mt-16">
         <LoanExplorer />
       </div>
     </>

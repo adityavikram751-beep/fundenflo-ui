@@ -5,10 +5,10 @@ import { ArrowRight } from "lucide-react"
 import { PRODUCTS, type ApplicantType } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
-const TABS: { id: "all" | ApplicantType; label: string }[] = [
-  { id: "all", label: "All Products" },
-  { id: "business", label: "Business / MSME" },
-  { id: "individual", label: "Individuals" },
+const TABS: { id: "all" | ApplicantType; label: string; short: string }[] = [
+  { id: "all", label: "All Products", short: "All" },
+  { id: "business", label: "Business / MSME", short: "Business" },
+  { id: "individual", label: "Individuals", short: "Individuals" },
 ]
 
 export function ProductsSection() {
@@ -24,9 +24,10 @@ export function ProductsSection() {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={cn("truncate rounded-full px-2.5 py-2 text-xs font-semibold text-muted-foreground transition-all sm:px-5 sm:text-sm", tab === t.id && "bg-trust-blue text-white shadow-xs")}
+              className={cn("truncate rounded-full px-2 py-2 text-xs font-semibold text-muted-foreground transition-all sm:px-5 sm:text-sm", tab === t.id && "bg-trust-blue text-white shadow-xs")}
             >
-              {t.label}
+              <span className="sm:hidden">{t.short}</span>
+              <span className="hidden sm:inline">{t.label}</span>
             </button>
           ))}
         </div>

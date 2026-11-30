@@ -1,14 +1,15 @@
 "use client"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
-import { ArrowRight, Calculator, ChevronDown, FileText, Gauge, House, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, Menu, Mic, ShieldCheck, Sparkles, Wallet } from "lucide-react"
+import { ArrowRight, BriefcaseBusiness, Calculator, ChevronDown, FileText, Gauge, House, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, Menu, Mic, ShieldCheck, Sparkles, UserRound, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { toast } from "@/components/toaster"
 import { ProtectedLink } from "@/components/auth/require-login"
-import { maskPhone, signOut, useAuth } from "@/lib/auth"
+import { maskPhone, signOut, switchRole, useAuth } from "@/lib/auth"
+import type { User } from "@/lib/store"
 import { PRODUCTS, initials } from "@/lib/data"
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -26,8 +27,10 @@ const linkCls = "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded
 
 export function SiteHeader() {
   const path = usePathname()
+  const router = useRouter()
   const [open, setOpen] = useState(false)
   const { user, ready } = useAuth()
+  const isDsa = user?.role === "dsa"
   const loginHref = path === "/login" ? "/login" : `/login?next=${encodeURIComponent(path)}`
   const logout = () => { signOut(); toast("You have been logged out") }
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href))
@@ -84,24 +87,47 @@ export function SiteHeader() {
             </NavigationMenuList>
           </NavigationMenu>
           <div className="hidden items-center gap-2 xl:flex">
-            {ready && (user ? <UserMenu name={user.name} phone={user.phone} onLogout={logout} /> : (
+            {ready && (user ? (
+              <UserMenu
+                user={user}
+                onSwitch={() => {
+                  const nextRole = isDsa ? "borrower" : "dsa"
+                  switchRole(nextRole)
+                  toast(`Switched to ${nextRole === "dsa" ? "DSA / Loan Agent" : "Loan Borrower"}`)
+                  router.push(nextRole === "dsa" ? "/dsa" : "/dashboard")
+                }}
+                onLogout={logout}
+              />
+            ) : (
               <Button asChild variant="outline" className="h-10 rounded-xl border-input px-4 font-semibold text-navy">
                 <Link href={loginHref}><LogIn /> Login</Link>
               </Button>
             ))}
-            <Button asChild className="h-10 rounded-xl bg-gold px-4 font-bold text-navy shadow-[0_6px_16px_rgb(253_185_1/0.3)] hover:bg-[#ffc727]">
-              <ProtectedLink href="/apply"><Gauge /> Check My Score</ProtectedLink>
-            </Button>
+            {ready && isDsa ? (
+              <Button asChild className="h-10 rounded-xl bg-navy px-4 font-bold text-gold shadow-xs hover:bg-navy-pressed">
+                <Link href="/dsa"><BriefcaseBusiness /> DSA Portal</Link>
+              </Button>
+            ) : (
+              <Button asChild className="h-10 rounded-xl bg-gold px-4 font-bold text-navy shadow-[0_6px_16px_rgb(253_185_1/0.3)] hover:bg-[#ffc727]">
+                <ProtectedLink href="/apply"><Gauge /> Check My Score</ProtectedLink>
+              </Button>
+            )}
           </div>
           <div className="ml-auto flex items-center gap-2 xl:hidden">
-            <Button asChild size="sm" className="h-9 rounded-lg bg-gold px-3 text-xs font-bold text-navy shadow-xs hover:bg-[#ffc727]">
-              <ProtectedLink href="/apply">Check Score</ProtectedLink>
-            </Button>
+            {ready && isDsa ? (
+              <Button asChild size="sm" className="h-9 rounded-lg bg-navy px-3 text-xs font-bold text-gold shadow-xs hover:bg-navy-pressed">
+                <Link href="/dsa">DSA Portal</Link>
+              </Button>
+            ) : (
+              <Button asChild size="sm" className="h-9 rounded-lg bg-gold px-3 text-xs font-bold text-navy shadow-xs hover:bg-[#ffc727]">
+                <ProtectedLink href="/apply">Check Score</ProtectedLink>
+              </Button>
+            )}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon-lg" aria-label="Open Menu"><Menu className="size-6" /></Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-72 overflow-y-auto pb-6">
+              <SheetContent side="right" className="w-[86vw] max-w-72 overflow-y-auto pb-6">
                 <SheetHeader>
                   <SheetTitle>
                     <Image src="/brand/logo.png" alt="FundenFlo" width={143} height={32} className="h-8 w-[143px]" />
@@ -135,16 +161,38 @@ export function SiteHeader() {
                 </div>
                 <div className="mt-2 border-t px-4 pt-4">
                   {user ? (
-                    <div className="grid gap-3">
+                    <div className="grid gap-2.5">
                       <div className="flex items-center gap-3">
                         <span className="grid size-9 place-items-center rounded-full bg-navy text-xs font-bold text-gold">{initials(user.name)}</span>
-                        <div><div className="text-sm font-semibold text-navy">{user.name}</div><div className="ff-num text-xs text-muted-foreground">{maskPhone(user.phone)}</div></div>
+                        <div>
+                          <div className="text-sm font-semibold text-navy">{user.name}</div>
+                          <div className="ff-num text-xs text-muted-foreground">{maskPhone(user.phone)} · {isDsa ? "DSA / Agent" : "Borrower"}</div>
+                        </div>
                       </div>
-                      <Button asChild className="rounded-xl"><Link href="/dashboard" onClick={() => setOpen(false)}><LayoutDashboard /> My Dashboard</Link></Button>
-                      <Button variant="outline" className="rounded-xl" onClick={() => { logout(); setOpen(false) }}><LogOut /> Logout</Button>
+                      <Button asChild className="rounded-xl">
+                        <Link href={isDsa ? "/dsa" : "/dashboard"} onClick={() => setOpen(false)}>
+                          {isDsa ? <BriefcaseBusiness /> : <LayoutDashboard />} {isDsa ? "DSA Agent Portal" : "My Dashboard"}
+                        </Link>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        className="rounded-xl"
+                        onClick={() => {
+                          const nextRole = isDsa ? "borrower" : "dsa"
+                          switchRole(nextRole)
+                          setOpen(false)
+                          router.push(nextRole === "dsa" ? "/dsa" : "/dashboard")
+                        }}
+                      >
+                        {isDsa ? "Switch To Borrower UI" : "Switch To DSA Portal"}
+                      </Button>
+                      <Button variant="ghost" className="rounded-xl text-destructive" onClick={() => { logout(); setOpen(false) }}><LogOut /> Logout</Button>
                     </div>
                   ) : (
-                    <Button asChild variant="outline" className="h-11 w-full rounded-xl font-semibold text-navy"><Link href={loginHref} onClick={() => setOpen(false)}><LogIn /> Login With Mobile</Link></Button>
+                    <div className="grid gap-2">
+                      <Button asChild variant="outline" className="h-11 w-full rounded-xl font-semibold text-navy"><Link href={loginHref} onClick={() => setOpen(false)}><LogIn /> Login With Mobile</Link></Button>
+                      <Button asChild variant="ghost" className="h-10 w-full rounded-xl text-xs font-semibold text-trust-blue"><Link href="/login?role=dsa" onClick={() => setOpen(false)}><BriefcaseBusiness /> DSA / Agent Login</Link></Button>
+                    </div>
                   )}
                 </div>
               </SheetContent>
@@ -156,25 +204,38 @@ export function SiteHeader() {
   )
 }
 
-function UserMenu({ name, phone, onLogout }: { name: string; phone: string; onLogout: () => void }) {
+function UserMenu({ user, onSwitch, onLogout }: { user: User; onSwitch: () => void; onLogout: () => void }) {
+  const isDsa = user.role === "dsa"
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button className="flex items-center gap-2 rounded-xl border border-input bg-white py-1 pr-2.5 pl-1 text-sm font-semibold text-navy hover:bg-subtle" aria-label="Account menu">
-          <span className="grid size-8 place-items-center rounded-lg bg-navy text-xs font-bold text-gold">{initials(name)}</span>
-          <span className="max-w-28 truncate">{name.split(" ")[0]}</span>
+          <span className="grid size-8 place-items-center rounded-lg bg-navy text-xs font-bold text-gold">{initials(user.name)}</span>
+          <span className="max-w-28 truncate">{user.name.split(" ")[0]}</span>
           <ChevronDown className="size-4 text-muted-foreground" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel>
-          <div className="text-sm font-semibold text-navy">{name}</div>
-          <div className="ff-num text-xs font-normal text-muted-foreground">{maskPhone(phone)}</div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-sm font-semibold text-navy">{user.name}</span>
+            <span className="shrink-0 rounded-full bg-info-soft px-2 py-0.5 text-[10px] font-bold text-trust-blue">{isDsa ? "DSA / Agent" : "Borrower"}</span>
+          </div>
+          <div className="ff-num text-xs font-normal text-muted-foreground">{maskPhone(user.phone)}</div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild><Link href="/dashboard"><LayoutDashboard /> My Dashboard</Link></DropdownMenuItem>
-        <DropdownMenuItem asChild><Link href="/result"><Gauge /> My Score Report</Link></DropdownMenuItem>
-        <DropdownMenuItem asChild><Link href="/apply"><FileText /> Apply For A Loan</Link></DropdownMenuItem>
+        {isDsa ? (
+          <DropdownMenuItem asChild><Link href="/dsa"><BriefcaseBusiness /> DSA Agent Portal</Link></DropdownMenuItem>
+        ) : (
+          <>
+            <DropdownMenuItem asChild><Link href="/dashboard"><LayoutDashboard /> My Dashboard</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link href="/result"><Gauge /> My Score Report</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link href="/apply"><FileText /> Apply For A Loan</Link></DropdownMenuItem>
+          </>
+        )}
+        <DropdownMenuItem onClick={onSwitch}>
+          {isDsa ? <><UserRound /> Switch To Borrower UI</> : <><BriefcaseBusiness /> Switch To DSA / Agent UI</>}
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={onLogout} className="text-destructive focus:text-destructive"><LogOut /> Logout</DropdownMenuItem>
       </DropdownMenuContent>
