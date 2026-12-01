@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react"
-import { CircleCheck, Send } from "lucide-react"
+import { CircleCheck, Lock, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -68,6 +68,9 @@ export function ContactForm() {
           </label>
           {err && <p role="alert" className="rounded-lg bg-error-soft px-3 py-2 text-sm text-destructive sm:col-span-2">{err}</p>}
           <Button type="submit" className="h-12 rounded-xl bg-gold text-base font-bold text-navy hover:bg-[#ffc727] sm:col-span-2"><Send /> Request Callback</Button>
+          <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground sm:col-span-2">
+            <Lock className="size-3.5 text-trust-blue" /> Your details are encrypted and never shared with third-party spammers.
+          </p>
         </form>
       </CardContent>
     </Card>
