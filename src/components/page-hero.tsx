@@ -1,13 +1,81 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
 
+function HeroAnimatedBg({ crumb }: { crumb: string }) {
+  const c = crumb.toLowerCase()
+  if (c.includes("assess")) {
+    return (
+      <div className="pointer-events-none absolute right-6 bottom-6 hidden items-end gap-1.5 opacity-25 sm:flex" aria-hidden="true">
+        {[38, 64, 48, 82, 56, 72, 42].map((h, i) => (
+          <span
+            key={i}
+            className="w-2 rounded-full bg-gold"
+            style={{ height: `${h}px`, animation: `wave ${1.2 + i * 0.15}s ease-in-out infinite` }}
+          />
+        ))}
+      </div>
+    )
+  }
+  if (c.includes("apply") || c.includes("score") || c.includes("result")) {
+    return (
+      <div className="pointer-events-none absolute -right-10 -bottom-12 hidden size-56 items-center justify-center opacity-20 sm:flex" aria-hidden="true">
+        <div className="size-full animate-[spin_24s_linear_infinite] rounded-full border-2 border-dashed border-gold" />
+        <div className="absolute size-36 animate-pulse rounded-full border border-white/40" />
+      </div>
+    )
+  }
+  if (c.includes("tool") || c.includes("emi")) {
+    return (
+      <div className="pointer-events-none absolute right-8 bottom-6 hidden items-end gap-2 opacity-20 sm:flex" aria-hidden="true">
+        {[28, 46, 62, 40, 74].map((h, i) => (
+          <span key={i} className="w-3 animate-pulse rounded-t-md bg-white" style={{ height: `${h}px`, animationDelay: `${i * 180}ms` }} />
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className="pointer-events-none absolute -top-24 -right-24 hidden size-80 items-center justify-center opacity-20 sm:flex" aria-hidden="true">
+      <div className="size-full animate-[spin_32s_linear_infinite] rounded-full border border-dashed border-gold/70" />
+      <div className="absolute size-52 animate-pulse rounded-full border border-white/30" />
+    </div>
+  )
+}
+
+function defaultHeroBg(crumb: string): string {
+  const c = crumb.toLowerCase()
+  if (c.includes("assess")) return "/brand/assess-hero-bg.jpg"
+  if (c.includes("loan")) return "/brand/loans-ecosystem.jpg"
+  if (c.includes("tool") || c.includes("emi")) return "/brand/tools-hero-bg.jpg"
+  if (c.includes("apply") || c.includes("score") || c.includes("result")) return "/brand/dashboard-hero.jpg"
+  if (c.includes("contact")) return "/brand/contact-hero-bg.jpg"
+  return "/brand/about-hero-bg.jpg"
+}
+
 /** Navy page header used on inner pages; content below overlaps it via -mt */
-export function PageHero({ eyebrow, title, sub, crumb, children }: { eyebrow?: string; title: string; sub?: string; crumb: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, sub, crumb, bgImage, children }: { eyebrow?: string; title: string; sub?: string; crumb: string; bgImage?: string; children?: React.ReactNode }) {
+  const heroImg = bgImage ?? defaultHeroBg(crumb)
   return (
     <section className="ff-navy-grad relative overflow-hidden pt-6 pb-16 text-white sm:pt-9 sm:pb-24">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.03)_1px,transparent_1px)] [background-size:36px_36px]" />
-      <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full border border-white/10" />
-      <div className="pointer-events-none absolute -top-24 -right-24 size-[360px] rounded-full border border-white/10" />
+      {heroImg && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <Image
+            src={heroImg}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-70 will-change-transform animate-[assessPan_7s_ease-in-out_infinite_alternate] sm:opacity-80"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,25,47,0.92)_0%,rgba(10,25,47,0.72)_50%,rgba(10,25,47,0.38)_100%)]" />
+          {/* Soft AI light-sweep & touch-point glow */}
+          <div className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.14),rgba(253,185,1,0.08),transparent)] animate-[heroSweep_5.5s_ease-in-out_infinite]" />
+          <span className="absolute top-[46%] right-[24%] hidden size-14 -translate-y-1/2 rounded-full bg-sky-400/20 blur-xl animate-pulse sm:block" />
+        </div>
+      )}
+      <div className="pointer-events-none absolute -top-28 -left-24 size-80 animate-pulse rounded-full bg-trust-blue/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 right-10 size-72 animate-pulse rounded-full bg-gold/15 blur-3xl" />
+      <HeroAnimatedBg crumb={crumb} />
       <div className="ff-container relative">
         <nav className="mb-3 flex flex-wrap items-center gap-1 text-xs text-[#9fb0d0]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-white">Home</Link> <ChevronRight className="size-3" /> <span className="text-[#c9d4e3]">{crumb}</span>

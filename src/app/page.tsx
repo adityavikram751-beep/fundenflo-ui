@@ -34,10 +34,10 @@ export default function HomePage() {
               Check eligibility, get your <b className="text-navy">FundenFlo Score</b> and compare offers from <b className="text-navy">50+ banks & NBFCs</b> — for MSMEs, businesses and individuals. Your ambition. Our direction.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
-              <Button asChild className="h-12 w-full rounded-xl bg-trust-blue px-6 text-base font-bold text-white shadow-[0_10px_24px_rgb(29_78_158/0.25)] transition-all hover:-translate-y-0.5 hover:bg-navy-pressed sm:w-auto">
+              <Button asChild className="h-12 w-full rounded-2xl border border-white/30 bg-[linear-gradient(135deg,rgba(29,78,158,0.95)_0%,rgba(16,44,92,0.95)_100%)] px-6 text-base font-bold text-white shadow-[0_16px_34px_-10px_rgb(29_78_158/0.55),inset_0_1px_0_rgb(255_255_255/0.35)] ring-1 ring-trust-blue/30 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_38px_-10px_rgb(29_78_158/0.65)] sm:w-auto">
                 <ProtectedLink href="/apply"><Gauge className="size-5 text-gold" /> Check Eligibility — 2 Min</ProtectedLink>
               </Button>
-              <Button asChild variant="outline" className="h-12 w-full rounded-xl border-trust-blue/25 bg-white px-6 text-base font-semibold text-navy shadow-xs transition-all hover:-translate-y-0.5 hover:border-trust-blue hover:bg-white sm:w-auto">
+              <Button asChild variant="outline" className="h-12 w-full rounded-2xl border border-trust-blue/20 bg-white/75 px-6 text-base font-semibold text-navy shadow-[0_12px_28px_-10px_rgb(10_25_47/0.14),inset_0_1px_0_rgb(255_255_255/0.95)] ring-1 ring-white/80 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-trust-blue/40 hover:bg-white/95 sm:w-auto">
                 <ProtectedLink href="/assess"><Mic className="size-5 text-trust-blue" /> Speak Your Requirement</ProtectedLink>
               </Button>
             </div>
