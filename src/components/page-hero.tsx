@@ -44,9 +44,11 @@ function HeroAnimatedBg({ crumb }: { crumb: string }) {
 
 function defaultHeroBg(crumb: string): string {
   const c = crumb.toLowerCase()
-  if (c.includes("assess")) return "/brand/assess-hero-bg.jpg"
+  if (c.includes("assess")) return "/brand/assess-smart-bg.jpg"
   if (c.includes("loan")) return "/brand/loans-ecosystem.jpg"
   if (c.includes("tool") || c.includes("emi")) return "/brand/tools-hero-bg.jpg"
+  if (c.includes("about")) return "/brand/about-hero-bg.jpg"
+  if (c.includes("contact")) return "/brand/contact-hero-bg.jpg"
   if (c.includes("apply") || c.includes("score") || c.includes("result")) return "/brand/dashboard-hero.jpg"
   if (c.includes("contact")) return "/brand/contact-hero-bg.jpg"
   return "/brand/about-hero-bg.jpg"
@@ -65,12 +67,12 @@ export function PageHero({ eyebrow, title, sub, crumb, bgImage, children }: { ey
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-70 will-change-transform animate-[assessPan_7s_ease-in-out_infinite_alternate] sm:opacity-80"
+            className="object-cover object-center opacity-95 will-change-transform animate-[assessPan_7s_ease-in-out_infinite_alternate]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,25,47,0.92)_0%,rgba(10,25,47,0.72)_50%,rgba(10,25,47,0.38)_100%)]" />
-          {/* Soft AI light-sweep & touch-point glow */}
-          <div className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.14),rgba(253,185,1,0.08),transparent)] animate-[heroSweep_5.5s_ease-in-out_infinite]" />
-          <span className="absolute top-[46%] right-[24%] hidden size-14 -translate-y-1/2 rounded-full bg-sky-400/20 blur-xl animate-pulse sm:block" />
+          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,25,47,0.82)_0%,rgba(10,25,47,0.45)_48%,rgba(10,25,47,0.12)_100%)]" />
+          {/* Soft AI voice-wave glow & light-sweep */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_48%,rgba(168,85,247,0.26),rgba(56,189,248,0.18),transparent_60%)] animate-pulse" />
+          <div className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.18),rgba(253,185,1,0.12),transparent)] animate-[heroSweep_4.2s_ease-in-out_infinite]" />
         </div>
       )}
       <div className="pointer-events-none absolute -top-28 -left-24 size-80 animate-pulse rounded-full bg-trust-blue/30 blur-3xl" />

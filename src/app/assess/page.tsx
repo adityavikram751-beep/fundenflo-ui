@@ -12,7 +12,7 @@ export default function AssessPage() {
         eyebrow="New · Voice & Text"
         title="Just Tell Us. We'll Build Your Credit Assessment."
         sub="Speak or write about your business and loan need — in English or Hindi. Then upload your balance sheets and bank statements to verify it and boost your score."
-        bgImage="/brand/assess-hero-bg.jpg"
+        bgImage="/brand/assess-smart-bg.jpg"
       />
       <div className="ff-container relative -mt-12 pb-10 sm:-mt-16">
         <RequireLogin>
