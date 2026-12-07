@@ -126,8 +126,19 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
         )}
 
           <section id="overview" className="relative scroll-mt-36 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_top_right,#1e4b8f_0%,#0a192f_55%,#061121_100%)] p-5 text-white shadow-[0_24px_60px_-15px_rgb(10_25_47/0.35)] sm:p-7 lg:scroll-mt-24">
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.03)_1px,transparent_1px)] [background-size:32px_32px]" />
-            <div className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold/15 blur-2xl" />
+            <Image
+              src="/brand/about-hero-bg.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="pointer-events-none object-cover object-center opacity-75 will-change-transform animate-[assessPan_10s_ease-in-out_infinite_alternate]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(10,25,47,0.72)_0%,rgba(10,25,47,0.4)_55%,rgba(10,25,47,0.18)_100%)]" />
+            <div className="pointer-events-none absolute -top-24 -right-16 size-72 animate-pulse rounded-full bg-gold/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-16 size-72 animate-pulse rounded-full bg-trust-blue/30 blur-3xl" />
+            <div className="pointer-events-none absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.16),rgba(253,185,1,0.12),transparent)] animate-[heroSweep_5s_ease-in-out_infinite]" />
+            <span className="pointer-events-none absolute top-[22%] right-[28%] size-2 animate-bounce rounded-full bg-gold/75 blur-[1px]" style={{ animationDuration: "3s" }} />
+            <span className="pointer-events-none absolute bottom-[24%] right-[42%] size-1.5 animate-pulse rounded-full bg-sky-300/80" />
             <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
               <div className="min-w-0">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-xs font-semibold text-gold">
@@ -162,7 +173,7 @@ function DashboardBody({ saved }: { saved: SavedResult | null }) {
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold tracking-wider text-[#b8c6e3] uppercase sm:text-xs">FundenFlo Score</div>
-                  <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white sm:text-xs"><TrendingUp className="size-3.5 shrink-0 text-gold" /> +14 · {r.grade.label}</div>
+                  <div className="mt-1 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white sm:text-xs"><TrendingUp className="size-3.5 shrink-0 text-gold" /> +14 · {r.grade.label}</div>
                 </div>
               </div>
             </div>
