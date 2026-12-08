@@ -84,6 +84,20 @@ export function VoiceComposer({ text, onText, textRef }: { text: string; onText:
         {speech.error && <p role="alert" className="relative mt-4 rounded-lg bg-destructive/20 px-3 py-2 text-xs text-white">{speech.error}</p>}
       </div>
 
+      <section aria-labelledby="voice-prompts-title" className="rounded-xl border border-border/70 bg-subtle/50 p-4">
+        <h3 id="voice-prompts-title" className="mb-3 text-xs font-bold tracking-wider text-muted-foreground uppercase">Tell Us About These Things</h3>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {[
+            "What does your business do, and how long has it been running?",
+            "How much loan do you need, and what will you use it for?",
+            "What are your yearly turnover and approximate profit?",
+            "What EMIs do you pay, and do you know your CIBIL score?",
+          ].map((question) => (
+            <p key={question} className="rounded-lg bg-background px-3 py-2 text-sm text-navy">{question}</p>
+          ))}
+        </div>
+      </section>
+
       {/* text */}
       <div>
         <div className="mb-2 flex items-center justify-between">

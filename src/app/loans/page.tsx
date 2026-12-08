@@ -10,7 +10,7 @@ export const metadata = { title: "All Loans — Business & Personal | FundenFlo"
 export default function LoansPage() {
   return (
     <>
-      <PageHero crumb="Loans" eyebrow="13 Products · 50+ Lenders" title="Find The Right Loan For Every Need" sub="Business finance for MSMEs and retail loans for individuals — compare rates, limits and tenures, then check your eligibility in minutes.">
+      <PageHero crumb="Loans" bgImage="/brand/loan-overview.jpg" plainPhoto eyebrow="13 Products · 50+ Lenders" title="Find The Right Loan For Every Need" sub="Business finance for MSMEs and retail loans for individuals — compare rates, limits and tenures, then check your eligibility in minutes.">
         <div className="flex w-full flex-col items-start gap-3 sm:w-auto sm:items-end">
           <div className="relative hidden aspect-[16/10] w-48 overflow-hidden rounded-2xl border border-white/15 bg-[#f5f9ff] shadow-lg md:block">
             <Image src="/brand/loans-ecosystem.jpg" alt="FundenFlo loan products" fill sizes="192px" className="object-cover" />

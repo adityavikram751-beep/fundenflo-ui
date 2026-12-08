@@ -45,17 +45,17 @@ function HeroAnimatedBg({ crumb }: { crumb: string }) {
 function defaultHeroBg(crumb: string): string {
   const c = crumb.toLowerCase()
   if (c.includes("assess")) return "/brand/assess-smart-bg.jpg"
-  if (c.includes("loan")) return "/brand/loans-ecosystem.jpg"
-  if (c.includes("tool") || c.includes("emi")) return "/brand/tools-hero-bg.jpg"
+  if (c.includes("personal") || c.includes("education") || c.includes("professional")) return "/brand/assess-smart-bg.jpg"
+  if (c.includes("machinery") || c.includes("auto") || c.includes("tool") || c.includes("emi") || c === "loans") return "/brand/tools-hero-bg.jpg"
+  if (c.includes("business") || c.includes("property") || c.includes("home") || c.includes("od") || c.includes("bill") || c.includes("letter") || c.includes("commercial") || c.includes("securities") || c.includes("loan")) return "/brand/about-hero-bg.jpg"
   if (c.includes("about")) return "/brand/about-hero-bg.jpg"
-  if (c.includes("contact")) return "/brand/contact-hero-bg.jpg"
-  if (c.includes("apply") || c.includes("score") || c.includes("result")) return "/brand/dashboard-hero.jpg"
-  if (c.includes("contact")) return "/brand/contact-hero-bg.jpg"
+  if (c.includes("contact")) return "/brand/contact-support-bg.jpg"
+  if (c.includes("apply") || c.includes("score") || c.includes("result")) return "/brand/tools-hero-bg.jpg"
   return "/brand/about-hero-bg.jpg"
 }
 
 /** Navy page header used on inner pages; content below overlaps it via -mt */
-export function PageHero({ eyebrow, title, sub, crumb, bgImage, children }: { eyebrow?: string; title: string; sub?: string; crumb: string; bgImage?: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, sub, crumb, bgImage, videoSrc, children, plainPhoto = false, flipBackground = false }: { eyebrow?: string; title: string; sub?: string; crumb: string; bgImage?: string; videoSrc?: string; children?: React.ReactNode; plainPhoto?: boolean; flipBackground?: boolean }) {
   const heroImg = bgImage ?? defaultHeroBg(crumb)
   return (
     <section className="ff-navy-grad relative overflow-hidden pt-6 pb-16 text-white sm:pt-9 sm:pb-24">
@@ -67,17 +67,32 @@ export function PageHero({ eyebrow, title, sub, crumb, bgImage, children }: { ey
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-95 will-change-transform animate-[assessPan_7s_ease-in-out_infinite_alternate]"
+            className={`${plainPhoto ? "object-cover object-center" : "object-cover object-center opacity-95 will-change-transform animate-[assessPan_7s_ease-in-out_infinite_alternate]"} ${flipBackground ? "scale-x-[-1] lg:object-cover lg:object-[center_10%]" : ""}`}
           />
+          {videoSrc && (
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={heroImg}
+              aria-hidden="true"
+              tabIndex={-1}
+              className={`absolute inset-0 size-full object-cover motion-reduce:hidden ${flipBackground ? "scale-x-[-1] lg:object-cover lg:object-[center_10%]" : ""}`}
+            >
+              <source src={videoSrc} type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,25,47,0.82)_0%,rgba(10,25,47,0.45)_48%,rgba(10,25,47,0.12)_100%)]" />
           {/* Soft AI voice-wave glow & light-sweep */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_48%,rgba(168,85,247,0.26),rgba(56,189,248,0.18),transparent_60%)] animate-pulse" />
-          <div className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.18),rgba(253,185,1,0.12),transparent)] animate-[heroSweep_4.2s_ease-in-out_infinite]" />
+          {!plainPhoto && <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_48%,rgba(168,85,247,0.26),rgba(56,189,248,0.18),transparent_60%)] animate-pulse" />}
+          {!plainPhoto && <div className="absolute inset-y-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(56,189,248,0.18),rgba(253,185,1,0.12),transparent)] animate-[heroSweep_4.2s_ease-in-out_infinite]" />}
         </div>
       )}
-      <div className="pointer-events-none absolute -top-28 -left-24 size-80 animate-pulse rounded-full bg-trust-blue/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 right-10 size-72 animate-pulse rounded-full bg-gold/15 blur-3xl" />
-      <HeroAnimatedBg crumb={crumb} />
+      {!plainPhoto && <div className="pointer-events-none absolute -top-28 -left-24 size-80 animate-pulse rounded-full bg-trust-blue/30 blur-3xl" />}
+      {!plainPhoto && <div className="pointer-events-none absolute -bottom-24 right-10 size-72 animate-pulse rounded-full bg-gold/15 blur-3xl" />}
+      {!plainPhoto && <HeroAnimatedBg crumb={crumb} />}
       <div className="ff-container relative">
         <nav className="mb-3 flex flex-wrap items-center gap-1 text-xs text-[#9fb0d0]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-white">Home</Link> <ChevronRight className="size-3" /> <span className="text-[#c9d4e3]">{crumb}</span>

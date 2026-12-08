@@ -9,7 +9,7 @@ export const metadata = { title: "Contact Us | FundenFlo" }
 export default function ContactPage() {
   return (
     <>
-      <PageHero crumb="Contact Us" eyebrow="Get In Touch" title="Talk To A FundenFlo Advisor" sub="Share your requirement and we'll call you back — or chat with Flo, our AI assistant, any time." bgImage="/brand/contact-support-bg.jpg" />
+      <PageHero crumb="Contact Us" eyebrow="Get In Touch" title="Talk To A FundenFlo Advisor" sub="Share your requirement and we'll call you back — or chat with Flo, our AI assistant, any time." bgImage="/brand/contact-poster.jpg" videoSrc="/videos/contact-bg.mp4" plainPhoto />
       <div className="ff-container relative -mt-12 grid items-start gap-6 pb-12 sm:-mt-16 lg:grid-cols-[1.25fr_0.75fr] [&>*]:min-w-0">
         <ContactForm />
         <div className="grid gap-4">

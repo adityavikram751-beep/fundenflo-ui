@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, BadgeCheck, ChevronRight, CircleCheck, FileText, Mic, Target } from "lucide-react"
@@ -8,6 +9,21 @@ import { MiniEmi } from "@/components/loans/mini-emi"
 import { ProtectedLink } from "@/components/auth/require-login"
 import { DOCS, PRODUCTS } from "@/lib/data"
 import { PRODUCT_CONTENT, SEGMENT_ELIGIBILITY } from "@/lib/product-content"
+const LOAN_HERO_IMAGES: Record<string, string> = {
+  business: "/brand/loan-business.jpg",
+  lap: "/brand/loan-lap.jpg",
+  od: "/brand/loan-od.jpg",
+  machinery: "/brand/loan-machinery.jpg",
+  commercial: "/brand/loan-commercial.jpg",
+  bill: "/brand/loan-bill.jpg",
+  lc: "/brand/loan-lc.jpg",
+  professional: "/brand/loan-professional.jpg",
+  personal: "/brand/loan-personal.jpg",
+  home: "/brand/loan-home.jpg",
+  auto: "/brand/loan-auto.jpg",
+  education: "/brand/loan-education.jpg",
+  security: "/brand/loan-security.jpg",
+}
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ id: p.id }))
@@ -30,7 +46,18 @@ export default async function LoanDetailPage({ params }: PageProps<"/loans/[id]"
   return (
     <>
       <section className="ff-navy-grad relative overflow-hidden pt-9 pb-16 text-white">
-        <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <Image
+            src={LOAN_HERO_IMAGES[p.id] ?? "/brand/loan-overview.jpg"}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,25,47,0.86)_0%,rgba(10,25,47,0.52)_52%,rgba(10,25,47,0.2)_100%)]" />
+
+        </div>
         <div className="ff-container relative">
           <nav className="mb-4 flex items-center gap-1 text-xs text-[#9fb0d0]" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-white">Home</Link><ChevronRight className="size-3" />

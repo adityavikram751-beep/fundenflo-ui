@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ChartColumn, Compass, Eye, FileCheck, Handshake, Landmark, Layers, Mic, Scale, ShieldCheck, Users } from "lucide-react"
+import { ArrowRight, ChartColumn, Check, Compass, Eye, FileCheck, Handshake, Landmark, Layers, Mic, Scale, ShieldCheck, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PageHero } from "@/components/page-hero"
 import { ProtectedLink } from "@/components/auth/require-login"
@@ -26,7 +26,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero crumb="About Us" eyebrow="About FundenFlo" title="The Right Funding, At The Right Time." sub="FundenFlo is a loan advisory platform for MSMEs, businesses and families. We make borrowing clearer, faster and fairer by pairing smart technology with experienced advisors." />
+      <PageHero crumb="About Us" bgImage="/brand/about-poster.jpg" videoSrc="/videos/about-bg.mp4" plainPhoto eyebrow="About FundenFlo" title="The Right Funding, At The Right Time." sub="FundenFlo is a loan advisory platform for MSMEs, businesses and families. We make borrowing clearer, faster and fairer by pairing smart technology with experienced advisors." />
       <div className="ff-container relative -mt-12 grid gap-12 pb-10 sm:-mt-16 sm:gap-16">
         <div className="grid gap-3 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-[0_20px_50px_-15px_rgb(29_78_158/0.14)] sm:grid-cols-2 sm:gap-4 sm:p-6 lg:grid-cols-4">
           {[["50+", "Lending partners across banks & NBFCs"], ["₹100Cr+", "Loans facilitated"], ["5,000+", "Families & businesses funded"], ["48 hrs", "To know your loan eligibility"]].map(([n, l]) => (
@@ -37,24 +37,31 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+        <section className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
           <div>
             <span className="ff-eyebrow">Our Mission</span>
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl md:text-4xl">A Clearer Path To Capital For Every Indian Business</h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">India&apos;s small businesses power the economy, yet most find borrowing slow and confusing — too many forms, too little clarity on why a loan was rejected.</p>
             <p className="mt-3 leading-relaxed text-muted-foreground">We started FundenFlo to change that: tell us about your business in your own words, see exactly how lenders will view you, fix what&apos;s holding you back, and get matched to lenders most likely to say yes.</p>
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {["Business and personal loans", "Speak, write, or fill a form", "Document checks for stronger applications", "Advisor guidance through disbursal"].map((item) => (
+                <div key={item} className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white px-3 py-3 text-sm font-medium text-navy shadow-sm">
+                  <Check className="size-4 shrink-0 text-success" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="ff-navy-grad relative overflow-hidden rounded-3xl border border-white/10 p-6 text-white shadow-[0_24px_60px_-15px_rgb(10_25_47/0.35)] sm:p-8">
             <div className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -bottom-24 -left-16 size-56 rounded-full bg-trust-blue/25 blur-2xl" />
-            <div className="relative grid gap-4">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#f8fbff]">
-                <Image src="/brand/about-advisor.jpg" alt="FundenFlo MSME advisory" fill sizes="(max-width: 1024px) 100vw, 520px" className="object-cover" />
+            <div className="relative flex h-full flex-col gap-4">
+              <div className="group relative min-h-[240px] w-full flex-1 overflow-hidden rounded-2xl border border-white/15 bg-[#f8fbff]">
+                <Image src="/brand/about-advisor-photo.jpg" alt="Financial advisor reviewing documents with a client" fill sizes="(max-width: 1024px) 100vw, 520px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/5 to-transparent" />
+                <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy/75 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-sm"><ShieldCheck className="size-4 text-gold" /> Trusted, advisor-led guidance</div>
               </div>
               <div className="font-heading text-2xl font-bold text-gold">Your Ambition. Our Direction.</div>
-              {["Business & personal loans under one roof", "Speak, write or fill a form — your choice", "Document verification that strengthens your file", "Advisors who stay with you till disbursal"].map((x) => (
-                <div key={x} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5 text-sm text-[#e4ecf7]"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold text-xs font-bold text-navy">✓</span>{x}</div>
-              ))}
             </div>
           </div>
         </section>

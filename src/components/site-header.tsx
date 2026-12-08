@@ -235,16 +235,36 @@ function LoansMega() {
           ))}
         </div>
       ))}
-      <div className="ff-navy-grad flex flex-col rounded-xl p-4 text-white">
-        <Mic className="size-6 text-gold" />
-        <div className="mt-3 font-heading text-base font-semibold">Not Sure Which Loan?</div>
-        <p className="mt-1 text-xs text-[#c9d4e3]">Just tell us about your business — get a credit assessment in a minute.</p>
-        <NavigationMenuLink asChild>
-          <ProtectedLink href="/assess" className="mt-auto inline-flex items-center gap-1 rounded-lg bg-gold px-3 py-2 text-xs font-bold text-navy hover:bg-[#ffc727]">Speak Or Write <ArrowRight className="size-3.5" /></ProtectedLink>
-        </NavigationMenuLink>
-        <NavigationMenuLink asChild>
-          <Link href="/loans" className="mt-2 text-xs font-semibold text-gold hover:underline">View & Compare All Loans →</Link>
-        </NavigationMenuLink>
+      <div className="ff-navy-grad relative flex flex-col overflow-hidden rounded-xl p-4 text-white">
+        <Image
+          src="/brand/assess-smart-bg.jpg"
+          alt=""
+          fill
+          sizes="260px"
+          className="pointer-events-none object-cover object-center opacity-50 will-change-transform animate-[assessPan_8s_ease-in-out_infinite_alternate]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,25,47,0.75)_0%,rgba(10,25,47,0.45)_55%,rgba(10,25,47,0.82)_100%)]" />
+        <div className="relative flex flex-1 flex-col">
+          <Mic className="size-6 text-gold" />
+          <div className="mt-3 font-heading text-base font-semibold">Not Sure Which Loan?</div>
+          <p className="mt-1 text-xs text-[#c9d4e3]">Just tell us about your business — get a credit assessment in a minute.</p>
+          <div className="relative my-3 h-36 w-full overflow-hidden rounded-lg border border-white/10 bg-navy/50">
+            <Image
+              src="/brand/voice-card-photo.jpg"
+              alt="Businesswoman speaking to a voice assistant on her phone"
+              fill
+              sizes="220px"
+              className="object-cover object-[center_42%] opacity-90"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
+          </div>
+          <NavigationMenuLink asChild>
+            <ProtectedLink href="/assess" className="mt-auto inline-flex items-center gap-1 rounded-lg bg-gold px-3 py-2 text-xs font-bold text-navy hover:bg-[#ffc727]">Speak Or Write <ArrowRight className="size-3.5" /></ProtectedLink>
+          </NavigationMenuLink>
+          <NavigationMenuLink asChild>
+            <Link href="/loans" className="mt-2 text-xs font-semibold text-gold hover:underline">View & Compare All Loans →</Link>
+          </NavigationMenuLink>
+        </div>
       </div>
     </div>
   )
